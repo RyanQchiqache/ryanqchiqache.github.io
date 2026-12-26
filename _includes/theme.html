@@ -1,0 +1,47 @@
+<meta name="theme-color" content="#fafaf7">
+<script>
+  // Resolve the palette before loading CSS, including on deep links.
+  (() => {
+    const root = document.documentElement;
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const chrome = document.querySelector('meta[name="theme-color"]');
+    const key = "rq-theme";
+    let preferred, button, timer;
+    function apply() {
+      const mode = preferred || (system.matches ? "dark" : "light");
+      const dark = mode === "dark";
+      if (button && mode !== root.dataset.theme) {
+        root.classList.add("theme-changing");
+        clearTimeout(timer);
+        timer = setTimeout(() => root.classList.remove("theme-changing"), 450);
+      }
+      root.dataset.theme = mode;
+      chrome.content = dark ? "#10131b" : "#fafaf7";
+      if (button) {
+        button.setAttribute("aria-pressed", String(dark));
+        button.title = dark ? "Switch to light mode" : "Switch to dark mode";
+      }
+    }
+    function sync() {
+      try {
+        const value = localStorage.getItem(key);
+        preferred = ["light","dark"].includes(value) ? value : null;
+      } catch { /* Storage is optional. */ }
+      apply();
+    }
+    sync();
+    addEventListener("DOMContentLoaded", () => {
+      button = document.getElementById("theme-switch");
+      apply();
+      button.hidden = false;
+      button.onclick = () => {
+        preferred = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(key, preferred); } catch {}
+        apply();
+      };
+    });
+    system.addEventListener("change", apply);
+    addEventListener("storage", e => { if (!e.key || e.key === key) sync(); });
+    addEventListener("pageshow", e => { if (e.persisted) sync(); });
+  })();
+</script>

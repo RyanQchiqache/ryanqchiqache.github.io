@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  {% include theme.html %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }} — {% endif %}{{ site.title | escape }}{% if page.home %} — Computer Vision &amp; Edge AI{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
@@ -21,3 +22,4 @@
   </div>
 </body>
 </html>
+

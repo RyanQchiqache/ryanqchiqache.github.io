@@ -7,14 +7,12 @@ html {
 }
 body {
   margin: 0;
-  background: #fafaf7;
-  color: #15171c;
+  background: var(--page);
+  color: var(--ink);
   font:
     16px/1.55 Arial,
     Helvetica,
     sans-serif;
-  --blue: #2348eb;
-  --line: #d6d8d9;
 }
 a {
   color: inherit;
@@ -79,7 +77,7 @@ small {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #444952;
+  color: var(--muted);
 }
 .loc:before {
   content: "";
@@ -103,7 +101,7 @@ h1 {
   font-weight: 600;
 }
 p {
-  color: #4b505b;
+  color: var(--copy);
 }
 h1 + p {
   max-width: 455px;
@@ -121,7 +119,7 @@ h1 + p {
   font-weight: 500;
 }
 .btn {
-  background: var(--blue);
+  background: #2348eb;
   color: white;
   padding: 13px 20px;
   border-radius: 6px;
@@ -150,7 +148,7 @@ canvas:active {
 figcaption {
   display: flex;
   justify-content: space-between;
-  color: #616574;
+  color: var(--muted);
   margin: 14px 5% 0;
 }
 .cross {
@@ -207,7 +205,7 @@ h3 {
   margin-bottom: 16px;
 }
 .project small {
-  color: #575e6b;
+  color: var(--muted);
 }
 .project span {
   font-size: 15px;
@@ -232,7 +230,7 @@ h3 {
 }
 .row small {
   padding-top: 6px;
-  color: #51596a;
+  color: var(--muted);
 }
 .row strong {
   display: block;
@@ -387,7 +385,7 @@ footer .links {
 }
 .reading pre {
   overflow: auto;
-  background: #eceef6;
+  background: var(--panel);
   padding: 1em;
   border-radius: 6px;
 }
@@ -582,7 +580,7 @@ footer .links {
 }
 .job dt {
   font-size: clamp(12px, 1vw, 15px);
-  color: #4b505b;
+  color: var(--copy);
 }
 .job .art {
   margin: 0;
@@ -653,4 +651,167 @@ footer .links {
   width: 22px;
   accent-color: #2348eb;
   cursor: ns-resize;
+}
+
+/* Shared palette for pages, posts and interactive controls. */
+:root {
+  color-scheme: light;
+  --page: #fafaf7;
+  --surface: #fff;
+  --ink: #15171c;
+  --copy: #4b505b;
+  --muted: #575e6b;
+  --panel: #eceef6;
+  --line: #d6d8d9;
+  --field-line: #c0c6d0;
+  --blue: #2348eb;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #10131b;
+  --surface: #1a2030;
+  --ink: #f4f6fd;
+  --copy: #c4cbdc;
+  --muted: #a9b5ce;
+  --panel: #1b2233;
+  --line: #31394d;
+  --field-line: #54637c;
+  --blue: #91acff;
+}
+#theme-switch {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+#theme-switch[hidden] {
+  display: none;
+}
+#theme-switch:hover {
+  color: var(--blue);
+  border-color: currentColor;
+}
+#theme-switch:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+#theme-switch :is(.sun, .moon) {
+  transform-origin: 12px 12px;
+}
+[data-theme="light"] .sun,
+[data-theme="dark"] .moon {
+  opacity: 0;
+  transform: rotate(-75deg) scale(0.4);
+}
+[data-theme="dark"] .hero canvas {
+  filter: brightness(1.75) contrast(0.61) saturate(1.5);
+}
+/* Put the night backdrop behind the transparent WebGL canvas. */
+.art[data-scene]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(at 30% 20%, #344568, #182035);
+  pointer-events: none;
+}
+.art[data-scene="recall"]::before {
+  background: radial-gradient(at 30% 20%, #514678, #2d264d);
+}
+[data-theme="dark"] .art::before {
+  opacity: 1;
+}
+.art img {
+  position: relative;
+}
+[data-theme="dark"] .art :is(img, canvas) {
+  filter: brightness(0.86);
+}
+[data-theme="dark"]
+  .controls
+  button:not(
+    :hover,
+    :focus-visible,
+    [aria-pressed="true"],
+    .actions button:first-child
+  ),
+[data-theme="dark"] .controls .hint {
+  color: #edf2ff;
+  background: #161d30f5;
+  box-shadow: 0 0 0 1px #ffffff38;
+}
+@media (max-width: 480px) {
+  nav {
+    gap: clamp(7px, 2.7vw, 13px);
+    font-size: clamp(12px, 3.4vw, 14px);
+  }
+  #theme-switch {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 360px) {
+  header .logo {
+    font-size: 23px;
+  }
+  nav {
+    gap: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-changing
+    :where(
+      body,
+      header,
+      footer,
+      section,
+      article,
+      nav,
+      a,
+      button,
+      select,
+      p,
+      pre,
+      small,
+      span,
+      div,
+      strong,
+      figcaption,
+      dt,
+      label,
+      th,
+      td,
+      summary,
+      blockquote,
+      i,
+      canvas,
+      img,
+      b,
+      h1,
+      h2,
+      h3,
+      dd
+    ),
+  .theme-changing .art::before,
+  .theme-changing .loc::before {
+    transition:
+      background-color 0.36s ease,
+      color 0.32s ease,
+      border-color 0.36s ease,
+      filter 0.36s ease,
+      opacity 0.36s ease,
+      box-shadow 0.36s ease;
+  }
+  .theme-changing #theme-switch :is(.sun, .moon) {
+    transition:
+      transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.26s ease;
+  }
 }
