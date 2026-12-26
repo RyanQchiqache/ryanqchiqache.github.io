@@ -262,7 +262,17 @@ export default function fleet({ scene, camera, canvas, orbit, say, wake, ui }) {
     return sites.findIndex((s) => s.g === obj);
   };
 
+  let rest = 2.6;
   return {
+    // Patch on its own, alternating a clean round and one where site A fails.
+    demo(dt) {
+      if (phase === "idle") start();
+      else if ((phase === "done" || phase === "held") && (rest -= dt) <= 0) {
+        rest = 2.6;
+        setFault(!fault);
+        start();
+      }
+    },
     down: () => (base = yaw),
     move(p, startP) {
       if (startP) yaw = base + (p.x - startP.x) * 3.4;

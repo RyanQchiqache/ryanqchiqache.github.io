@@ -88,7 +88,8 @@ export default function tests({ scene, camera, canvas, orbit, say, ui }) {
     base = yaw,
     hover = -1,
     pinned = -1,
-    focus = RELEASES.length - 1;
+    focus = RELEASES.length - 1,
+    tour = -1; // the bar the demo is pointing at
 
   const barOf = (obj) => bars.findIndex(({ b }) => b === obj);
   function show(i) {
@@ -111,14 +112,24 @@ export default function tests({ scene, camera, canvas, orbit, say, ui }) {
   }
 
   return {
+    // Walk the tooltip through the releases, then rest on the whole chart.
+    demo(dt, t) {
+      const step = Math.floor(t / 1.5) % (RELEASES.length + 2);
+      tour = step < RELEASES.length ? step : -1;
+    },
     down: () => (base = yaw),
     move(p, start) {
       if (start) yaw = clamp(base + (p.x - start.x) * 3, -0.9, 0.9);
       else hover = barOf(pick(p, bars.map(({ b }) => b)));
+      tour = -1;
     },
     leave: () => (hover = -1),
-    tap: (p) => choose(barOf(pick(p, bars.map(({ b }) => b)))),
+    tap(p) {
+      tour = -1;
+      choose(barOf(pick(p, bars.map(({ b }) => b))));
+    },
     key(k) {
+      tour = -1;
       if (k === "ArrowLeft" || k === "ArrowRight") {
         focus = clamp(focus + (k === "ArrowLeft" ? -1 : 1), 0, RELEASES.length - 1);
         pinned = -1;
@@ -136,7 +147,8 @@ export default function tests({ scene, camera, canvas, orbit, say, ui }) {
       grow += (1 - grow) * ease(dt, instant, 3.2);
       if (1 - grow < 0.002) grow = 1;
       orbit(yaw, 0.16, 1.55);
-      const active = pinned >= 0 ? pinned : hover;
+      const pointing = hover >= 0 ? hover : tour;
+      const active = pinned >= 0 ? pinned : pointing;
       bars.forEach(({ b, n }, i) => {
         const h = Math.max(0.001, n * SCALE * grow);
         b.scale.y = h;
@@ -150,7 +162,7 @@ export default function tests({ scene, camera, canvas, orbit, say, ui }) {
         e.face(camera);
       });
       axis.forEach((a) => a.face(camera));
-      show(hover);
+      show(pointing);
       return grow < 1;
     },
   };

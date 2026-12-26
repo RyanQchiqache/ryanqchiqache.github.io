@@ -175,7 +175,21 @@ export default function pipeline({ scene, camera, canvas, orbit, say, wake, ui }
     }
   }
 
+  let wait = 1.3,
+    rest = 2.6;
   return {
+    // Run the patch, answer each prompt, then try again with the other bundle.
+    demo(dt) {
+      if (phase === "idle") run();
+      else if (phase === "confirm" && (wait -= dt) <= 0) {
+        wait = 1.3;
+        confirm();
+      } else if ((phase === "done" || phase === "stopped") && (rest -= dt) <= 0) {
+        rest = 2.6;
+        setMissing(!missing);
+        run();
+      }
+    },
     down: () => (base = yaw),
     move(p, start) {
       if (start) yaw = Math.max(-1.1, Math.min(1.1, base + (p.x - start.x) * 3));

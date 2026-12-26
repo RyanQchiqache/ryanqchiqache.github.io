@@ -28,14 +28,14 @@ I first rebuilt the routine as an Ansible pipeline. Packages are worked out offl
 
 The fleet never gets patched all at once. One site goes first, then two, then the rest. Each device follows a chain: the edge node first, then the monitor, cameras and sirens. A wave opens only when every site in the last one has passed its checks, including the ones a person ticks by hand at the site, such as an alarm test.
 
-Try it below. Start a patch, then switch on the failing check and run it again.
+The figure below plays both cases in turn: a clean round, then one where site A fails its alarm test. Hover over it to take over, start a patch yourself or switch the failing check on.
 
 <figure class="swarm">
 <div class="art" data-scene="swarm-fleet">
 <img src="/assets/images/swarm-fleet.svg" alt="Six sites around a control node. Site A is patched first, then B and C, then D, E and F.">
 <div class="controls" hidden>
 <canvas tabindex="0" role="group" aria-label="Fleet illustration. Enter starts a patch, F makes site A fail a check, left and right arrows select a site, A and D rotate."></canvas>
-<div class="hint">Drag to orbit · Tap a site</div>
+<div class="hint">Hover to take over · Tap a site</div>
 <button class="reset" aria-label="Reset fleet illustration" title="Reset view">↺</button>
 <output class="sr"></output>
 </div>
@@ -70,14 +70,14 @@ Most steps are safe to repeat. Two are not: taking the app down and rebooting. A
 - **Both steps wait for a typed `yes`.** They don't continue after a timeout, and pressing Enter alone doesn't count.
 - **Every run takes a device lock**, so two operators can't patch the same device at the same time.
 
-Run the staircase below once as it is, then leave one package out of the bundle.
+The staircase below alternates a complete bundle and one with a package left out. Hover over it to take over and run it yourself.
 
 <figure class="swarm">
 <div class="art" data-scene="swarm-pipeline">
 <img src="/assets/images/swarm-pipeline.svg" alt="Ten steps as a staircase, with a barrier between the device check and the compose-down step.">
 <div class="controls" hidden>
 <canvas tabindex="0" role="group" aria-label="Patch staircase. Enter runs the patch or confirms, Y confirms, M leaves a package out of the bundle, A and D rotate."></canvas>
-<div class="hint">Drag to orbit · Press yes when asked</div>
+<div class="hint">Hover to take over · Press yes when asked</div>
 <button class="reset" aria-label="Reset patch staircase" title="Reset view">↺</button>
 <output class="sr"></output>
 </div>
@@ -104,7 +104,7 @@ Tooling that can take down a security system needs more tests than tooling that 
 <img src="/assets/images/swarm-tests.svg" alt="Bar chart of automated tests per release, rising from 281 at version 0.6 to 471 at version 0.15.">
 <div class="controls" hidden>
 <canvas tabindex="0" role="group" aria-label="Bar chart of automated tests per release. Left and right arrows select a release, A and D rotate."></canvas>
-<div class="hint">Hover a bar · Drag to turn</div>
+<div class="hint">Hover a bar to read it</div>
 <button class="reset" aria-label="Reset chart" title="Reset view">↺</button>
 <output class="sr"></output>
 </div>
