@@ -1,0 +1,15 @@
+<section class="split" id="experience">
+  <h2>Experience</h2>
+  <div>
+    {% for job in site.data.experience %}
+      <div class="row">
+        <small>{{ job.period | escape }}</small>
+        <div>
+          <h3>{{ job.organization | escape }}</h3>
+          <strong>{{ job.role | escape }}</strong>
+          <p>{{ job.description | escape }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>

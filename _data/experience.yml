@@ -1,0 +1,12 @@
+- organization: AXULUS Reply
+  period: Apr 2026 – Present
+  role: Working Student · Computer Vision
+  description: I build tools for deploying and maintaining computer vision systems
+    on NVIDIA Jetson devices. My work includes offline updates, pre-deployment checks
+    and a browser interface for operators.
+- organization: Universität der Bundeswehr München
+  period: May 2025 – Apr 2026
+  role: Research Assistant · Autonomous Systems
+  description: I cut preprocessing time for over 800,000 camera and LiDAR frames from
+    86 hours to about one hour by refactoring and parallelizing the pipeline. I also
+    fine-tuned BEVFusion and ran training jobs on an eight-node GPU cluster.

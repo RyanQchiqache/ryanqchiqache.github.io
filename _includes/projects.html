@@ -1,0 +1,19 @@
+<section id="work">
+  <div class="flex">
+    <h2>Selected projects</h2>
+    <small>01 — {{ site.data.projects.size | prepend: '0' | slice: -2, 2 }}</small>
+  </div>
+  <div class="grid">
+    {% for project in site.data.projects %}
+      <a class="project" href="{{ project.url | escape }}">
+        {% if project.image %}
+          <div class="art"><img src="/assets/images/{{ project.image | escape }}" alt=""></div>
+        {% endif %}
+        <small>{{ project.category | escape }}</small>
+        <h3>{{ project.title | escape }}</h3>
+        <p>{{ project.description | escape }}</p>
+        <span>{{ project.action | default: "View project" | escape }}{% include arrow.html %}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

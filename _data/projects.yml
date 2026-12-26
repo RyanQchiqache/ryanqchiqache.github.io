@@ -1,0 +1,23 @@
+- title: GeoSegAudit
+  category: Computer vision / Python
+  description: How much does a benchmark change when two datasets label the same terrain
+    differently? I built tools to audit class mappings, geographic leakage and experiment
+    settings.
+  url: https://github.com/RyanQchiqache/geoseg-audit
+  image: geoseg.svg
+  action: View repository
+- title: Mask2Former · SkyScapes
+  category: Model release / PyTorch
+  description: I fine-tuned a Swin-L model to label 20 classes in high-resolution
+    aerial images, from lane markings to tree canopies. The weights and inference
+    example are public.
+  url: https://huggingface.co/RyanQchiqache/mask2former-large-dlr-skyscapes
+  image: skyscapes.svg
+  action: View model
+- title: Recall
+  category: Application / TypeScript
+  description: I wanted to study equations, diagrams and code offline. Recall turns
+    Markdown notes into flashcards and schedules reviews around what I remember.
+  url: https://github.com/RyanQchiqache/Recall
+  image: recall.svg
+  action: View repository

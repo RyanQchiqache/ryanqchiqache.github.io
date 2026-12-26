@@ -1,0 +1,20 @@
+title: Ryan Qchiqache
+description: Munich-based computer vision engineer and MSc student at TUM. Selected
+  work in aerial segmentation, autonomous systems, and software for edge AI.
+url: https://ryanqchiqache.github.io
+permalink: /blog/:title/
+timezone: Europe/Berlin
+exclude:
+- README.md
+- Gemfile
+- Gemfile.lock
+- vendor
+defaults:
+- scope:
+    path: ''
+    type: posts
+  values:
+    layout: post
+github_profile: https://github.com/RyanQchiqache
+linkedin: https://www.linkedin.com/in/ryan-qchiqache-5a354b268/
+huggingface: https://huggingface.co/RyanQchiqache
