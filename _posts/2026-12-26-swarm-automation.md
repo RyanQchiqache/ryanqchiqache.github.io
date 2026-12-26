@@ -133,10 +133,6 @@ Tooling that can take down a security system needs more tests than tooling that 
 
 The biggest single jump, version 0.13, came from an independent review I asked for. It found nine ways the cockpit's view could drift from reality, such as a run reported as finished when the operator had declined the prompt. Fixing them added 30 tests.
 
-## Where it stands
-
-On 18 December 2026, the complete edge-node patch ran on our lab device entirely through the browser: pre-stage with progress bars, device check, both confirmations and the app coming back up. Next is the same run on the real control machine, and the first patch round with colleagues driving.
-
 ## What I learned
 
 - **Verify instead of assuming.** Most serious bugs I found, in the pipeline and in the cockpit, showed up only when I checked a real device or a real log. They looked correct on paper.
