@@ -1,6 +1,7 @@
 const c = document.querySelector("canvas"),
   ctx = c.getContext("2d"),
   pts = [];
+let entrance;
 let angle = -0.41,
   seed = 132,
   drag = null,
@@ -53,14 +54,15 @@ for (let j = -88; j <= 88; j++)
     let alpha = Math.min(0.99, Math.max(0.22, 0.68 - 0.23 * slope + h * 0.2));
     pts.push([x, y, h, h < 0.015 ? 0.19 : alpha]);
   }
-function draw() {
+function draw(now) {
+  const previewing = entrance?.tick(now);
   let d = Math.min(devicePixelRatio, 2),
     w = c.clientWidth * d,
     H = c.clientHeight * d;
   c.width = w;
   c.height = H;
-  let co = Math.cos(angle),
-    si = Math.sin(angle);
+  let co = Math.cos(angle + (entrance?.offset || 0)),
+    si = Math.sin(angle + (entrance?.offset || 0));
   ctx.fillStyle = "#153fee";
   for (let [x, y, z, a] of pts) {
     let u = x * co - y * si,
@@ -74,6 +76,7 @@ function draw() {
       s,
     );
   }
+  if (previewing) frame = requestAnimationFrame(draw);
 }
 function redraw() {
   cancelAnimationFrame(frame);
@@ -99,4 +102,7 @@ c.onkeydown = (e) => {
   }
 };
 addEventListener("resize", redraw);
-draw();
+draw(performance.now());
+import("./entrance-motion.js").then(({ entranceMotion }) => {
+  entrance = entranceMotion(c, redraw);
+});
