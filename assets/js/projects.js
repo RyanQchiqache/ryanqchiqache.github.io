@@ -5,6 +5,9 @@ const builders = {
   aerial: () => import("./scenes/aerial.js"),
   street: () => import("./scenes/street.js"),
   recall: () => import("./scenes/recall.js"),
+  "swarm-fleet": () => import("./scenes/swarm-fleet.js"),
+  "swarm-pipeline": () => import("./scenes/swarm-pipeline.js"),
+  "swarm-tests": () => import("./scenes/swarm-tests.js"),
 };
 const observer = new IntersectionObserver(
   (entries) => {

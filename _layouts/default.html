@@ -9,7 +9,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232448ec'/%3E%3Cpath d='M7 25V7H17Q27 7 22 17L16 18L24 25M8 18H16' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/assets/css/site.css">
   {% if page.home %}<script defer src="/assets/js/terrain.js"></script>{% endif %}
-  {% if page.home %}<script type="module" src="/assets/js/projects.js"></script>{% endif %}
+  {% if page.home or page.scenes %}<script type="module" src="/assets/js/projects.js"></script>{% endif %}
+  {% for style in page.styles %}<link rel="stylesheet" href="{{ style }}">{% endfor %}
+  {% for script in page.scripts %}<script type="module" src="{{ script }}"></script>{% endfor %}
 </head>
 <body id="top">
   <div class="wrap">

@@ -60,6 +60,11 @@ input, visibility, reduced motion and reset. The scene returns its tick, reset a
 key handlers and can provide pointer handlers and a custom render pass.
 Return true from tick only when another frame is necessary.
 
+A post can use the same viewers. Set `scenes: true` in its front matter and add the
+markup from `_includes/projects.html` (an `.art` element with `data-scene`). Optional
+`styles` and `scripts` lists load extra files for that page only, as in
+`_posts/2026-12-26-swarm-automation.md`.
+
 The aerial map and street classification are procedural illustrations. The review
 intervals illustrate scheduling and do not read personal study data. Three.js
 0.180.0 is served locally from `assets/js/vendor/` with its MIT license.

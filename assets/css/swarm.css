@@ -1,0 +1,258 @@
+/* swarm-automation article: figures, board, command builder. */
+.reading .lede {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: #2d313a;
+}
+.reading figure.swarm {
+  margin: 2.6em 0;
+  position: relative;
+}
+.reading figure.swarm .art {
+  margin-bottom: 12px;
+}
+.reading figure.swarm .art img {
+  aspect-ratio: 16 / 10;
+}
+.reading figure.swarm .art[data-scene="swarm-fleet"] img {
+  aspect-ratio: 4 / 3;
+}
+.art[data-scene^="swarm"] {
+  background: radial-gradient(at 30% 20%, #f1f4ff, #bccaf8);
+}
+.art[data-scene="swarm-tests"] {
+  background: radial-gradient(at 30% 20%, #ffffff, #dfe5f7);
+}
+.reading figure.swarm figcaption {
+  display: block;
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #5b6070;
+}
+.controls .swarm-actions {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 52px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  z-index: 2;
+  pointer-events: none;
+}
+.controls .swarm-actions button {
+  pointer-events: auto;
+  padding: 0 12px;
+  box-shadow: 0 1px 3px #1b214026;
+}
+.controls .swarm-actions button[hidden] {
+  display: none;
+}
+.controls .tip {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  background: #15171c;
+  color: #fff;
+  font: 13px/1.45 Arial, sans-serif;
+  padding: 7px 10px;
+  border-radius: 6px;
+  transform: translate(-50%, calc(-100% - 12px));
+  white-space: nowrap;
+}
+.controls .tip span {
+  color: #b8c4ff;
+}
+.controls .tip[hidden] {
+  display: none;
+}
+
+/* Fleet status board under the first figure. */
+.swarm-board ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.swarm-board li {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.swarm-board button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 10px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 7px 10px;
+  font: 14px/1.4 Arial, sans-serif;
+  color: #15171c;
+  cursor: pointer;
+}
+.swarm-board button span:nth-of-type(1) {
+  color: #6a6f7c;
+  justify-self: end;
+}
+.swarm-board .st {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: #3f4450;
+}
+.swarm-board .st i {
+  font-style: normal;
+  display: inline-block;
+  width: 1.1em;
+  text-align: center;
+  border-radius: 50%;
+}
+.swarm-board .s-running .st i {
+  color: #a15c00;
+}
+.swarm-board .s-done .st i {
+  color: #0a7d1c;
+}
+.swarm-board .s-failed button {
+  border-color: #dc3c3d;
+}
+.swarm-board .s-failed .st {
+  color: #b91c1c;
+  font-weight: 600;
+}
+.swarm-board .is-selected button {
+  outline: 2px solid var(--blue);
+}
+.swarm-board p {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+}
+
+/* Command builder. */
+.cmd-builder {
+  margin: 2em 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  background: #fff;
+}
+.cmd-builder .pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.cmd-builder label {
+  display: grid;
+  gap: 4px;
+  font: 12px/1.4 "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #575e6b;
+}
+.cmd-builder select {
+  font: 15px Arial, sans-serif;
+  padding: 7px 10px;
+  border: 1px solid #c0c6d0;
+  border-radius: 6px;
+  background: #fff;
+  color: #15171c;
+}
+.reading .cmd-builder pre.cmd {
+  margin: 0;
+  background: #0f1115;
+  color: #e6e8ee;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font: 14px/1.65 "Courier New", monospace;
+}
+.cmd .p {
+  color: #8db4ff;
+}
+.cmd .i {
+  color: #a7b0c0;
+}
+.cmd .l {
+  color: #fbbf24;
+}
+.cmd .v {
+  color: #fdba74;
+}
+.cmd .o {
+  color: #4ade80;
+}
+.reading .cmd-note {
+  margin: 10px 0 0;
+  font-size: 1rem;
+}
+.reading .cmd-note strong {
+  display: block;
+  font: 12px/1.6 "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+}
+
+/* Table view of the chart. */
+.reading details {
+  margin: 1em 0 2em;
+}
+.reading summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+.reading table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 0.98rem;
+}
+.reading th,
+.reading td {
+  text-align: right;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.reading th:first-child,
+.reading td:first-child {
+  text-align: left;
+}
+.reading .facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 2em 0;
+}
+.reading .facts div {
+  border-top: 2px solid var(--blue);
+  padding-top: 10px;
+}
+.reading .facts b {
+  display: block;
+  font-size: 2.1rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: #15171c;
+}
+.reading .facts span {
+  font-size: 0.95rem;
+  color: #5b6070;
+}
+@media (max-width: 640px) {
+  .reading figure.swarm .art img,
+  .reading figure.swarm .art[data-scene="swarm-fleet"] img {
+    aspect-ratio: 1 / 1;
+  }
+  .swarm-board ol,
+  .reading .facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .controls .swarm-actions button {
+    font-size: 11px;
+    padding: 0 9px;
+  }
+}
