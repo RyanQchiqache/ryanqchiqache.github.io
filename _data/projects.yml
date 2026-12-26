@@ -5,6 +5,9 @@
     settings.
   url: https://github.com/RyanQchiqache/geoseg-audit
   image: geoseg.svg
+  scene: aerial
+  hint: Tap a tile · Drag to orbit
+  instructions: Use arrow keys to select a tile, Enter to lift or lower it, and A or D to rotate.
   action: View repository
 - title: Mask2Former · SkyScapes
   category: Model release / PyTorch
@@ -13,6 +16,9 @@
     example are public.
   url: https://huggingface.co/RyanQchiqache/mask2former-large-dlr-skyscapes
   image: skyscapes.svg
+  scene: street
+  hint: Slide to segment · Drag up to tilt
+  instructions: Left and right move the simulated segmentation boundary. Up and down change the view. Enter toggles the mask.
   action: View model
 - title: Recall
   category: Application / TypeScript
@@ -20,4 +26,7 @@
     Markdown notes into flashcards and schedules reviews around what I remember.
   url: https://github.com/RyanQchiqache/Recall
   image: recall.svg
+  scene: recall
+  hint: Hover or tap to flip
+  instructions: Press Enter to flip the card, then choose a rating to see an example review date.
   action: View repository

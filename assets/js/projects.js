@@ -1,0 +1,23 @@
+// Only initialize scenes near the viewport. The SVG stays usable if WebGL fails.
+const builders = {
+  aerial: () => import("./scenes/aerial.js"),
+  street: () => import("./scenes/street.js"),
+  recall: () => import("./scenes/recall.js"),
+};
+const observer = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      const load = builders[target.dataset.scene];
+      if (load)
+        Promise.all([import("./scenes/stage.js"), load()])
+          .then(([{ mount }, scene]) => mount(target, scene.default))
+          .catch((error) => console.warn("Using project artwork", error));
+    }
+  },
+  { rootMargin: "240px" },
+);
+document
+  .querySelectorAll(".art[data-scene]")
+  .forEach((el) => observer.observe(el));

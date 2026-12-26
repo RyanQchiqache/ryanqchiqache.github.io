@@ -47,3 +47,19 @@ bundle exec jekyll serve --drafts
 ```
 
 Visit [localhost:4000](http://localhost:4000). Omit `--drafts` to preview published content only. Restart the server after changing `_config.yml`. Check [Actions](https://github.com/RyanQchiqache/ryanqchiqache.github.io/actions) for the deployment result.
+
+## Interactive illustrations
+
+The homepage loads the project viewers as they approach the viewport. Each entry in
+`_data/projects.yml` can optionally specify a `scene`, a short `hint` and keyboard
+`instructions`. Without WebGL or JavaScript the original SVG remains visible.
+
+To add a viewer, register a dynamic import in `assets/js/projects.js` and export a
+builder from `assets/js/scenes/`. The shared stage handles the camera, resizing,
+input, visibility, reduced motion and reset. The scene returns its tick, reset and
+key handlers and can provide pointer handlers and a custom render pass.
+Return true from tick only when another frame is necessary.
+
+The aerial map and street classification are procedural illustrations. The review
+intervals illustrate scheduling and do not read personal study data. Three.js
+0.180.0 is served locally from `assets/js/vendor/` with its MIT license.

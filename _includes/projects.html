@@ -5,15 +5,25 @@
   </div>
   <div class="grid">
     {% for project in site.data.projects %}
-      <a class="project" href="{{ project.url | escape }}">
+      <article class="project">
         {% if project.image %}
-          <div class="art"><img src="/assets/images/{{ project.image | escape }}" alt=""></div>
+          <div class="art" {% if project.scene %}data-scene="{{ project.scene }}"{% endif %}>
+            <img src="/assets/images/{{ project.image | escape }}" alt="">
+            {% if project.scene %}
+              <div class="controls" hidden>
+                <canvas tabindex="0" role="group" aria-label="{{ project.title | escape }} interactive illustration. {{ project.instructions | escape }}"></canvas>
+                <div class="hint">{{ project.hint }}</div>
+                <button class="reset" aria-label="Reset {{ project.title | escape }} illustration" title="Reset view">↺</button>
+                <output class="sr"></output>
+              </div>
+            {% endif %}
+          </div>
         {% endif %}
         <small>{{ project.category | escape }}</small>
         <h3>{{ project.title | escape }}</h3>
         <p>{{ project.description | escape }}</p>
-        <span>{{ project.action | default: "View project" | escape }}{% include arrow.html %}</span>
-      </a>
+        <a class="project-link" href="{{ project.url | escape }}"><span>{{ project.action | default: "View project" | escape }}{% include arrow.html %}</span></a>
+      </article>
     {% endfor %}
   </div>
 </section>
