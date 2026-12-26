@@ -197,7 +197,8 @@ export function mount(el, build) {
     wake();
   };
   function show(enabled) {
-    img.style.visibility = enabled ? "hidden" : "";
+    el.classList.toggle("fallback", !enabled);
+    img.style.visibility = enabled ? "hidden" : "visible";
     ui.hidden = !enabled;
   }
   canvas.addEventListener("webglcontextlost", () => show(false));

@@ -18,10 +18,13 @@ const observer = new IntersectionObserver(
       if (load)
         Promise.all([import("./scenes/stage.js"), load()])
           .then(([{ mount }, scene]) => mount(target, scene.default))
-          .catch((error) => console.warn("Using project artwork", error));
+          .catch((error) => {
+            target.classList.add("fallback");
+            console.warn("Using project artwork", error);
+          });
     }
   },
-  { rootMargin: "240px" },
+  { rootMargin: "600px 0px" },
 );
 document
   .querySelectorAll(".art[data-scene]")

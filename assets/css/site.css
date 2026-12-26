@@ -815,3 +815,22 @@ footer .links {
       opacity 0.26s ease;
   }
 }
+/* With JavaScript the 3D scene replaces the picture, so the picture is never
+   shown first. It only appears if the scene cannot start (.fallback) or for
+   visitors without JavaScript. It stays in the layout to keep the size. */
+.js .art[data-scene]:not(.fallback) img {
+  visibility: hidden;
+}
+.art[data-scene] .controls:not([hidden]) {
+  animation: scene-in 0.35s ease-out;
+}
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art[data-scene] .controls:not([hidden]) {
+    animation: none;
+  }
+}
