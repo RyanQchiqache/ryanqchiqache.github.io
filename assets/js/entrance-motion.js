@@ -11,12 +11,12 @@ export function entranceMotion(element, wake) {
     returning = true;
     wake();
   }
-  for (const event of ["pointerdown", "keydown", "pointermove"]) {
+  for (const event of ["pointerdown", "keydown"]) {
     element.addEventListener(event, stop, { passive: true });
   }
   new IntersectionObserver(([entry]) => {
     const next = entry.intersectionRatio >= 0.35;
-    if (next && !inside && !reduced.matches) {
+    if (next && !inside && !reduced.matches && !document.hidden) {
       started = null;
       active = true;
       returning = false;
@@ -30,6 +30,12 @@ export function entranceMotion(element, wake) {
   }, { threshold: [0, 0.35] }).observe(element);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
+    else if (inside && !reduced.matches) {
+      started = null;
+      active = true;
+      returning = false;
+      wake();
+    }
   });
   reduced.addEventListener("change", stop);
   return {
