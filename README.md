@@ -63,3 +63,11 @@ Return true from tick only when another frame is necessary.
 The aerial map and street classification are procedural illustrations. The review
 intervals illustrate scheduling and do not read personal study data. Three.js
 0.180.0 is served locally from `assets/js/vendor/` with its MIT license.
+
+## Experience scenes
+
+The two scenes in `_data/experience.yml` use the shared viewer and have static JPEG fallbacks.
+Drag the aircraft to reposition it or drag the background to orbit. The vertical slider
+and W/S adjust altitude. The update sequence is illustrative and has no network connection.
+The research vehicle scans before driving. The animation plays once in view or on
+request with reduced motion. The example returns are sampled from synthetic geometry.

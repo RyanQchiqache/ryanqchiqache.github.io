@@ -4,9 +4,31 @@
   description: I build tools for deploying and maintaining computer vision systems
     on NVIDIA Jetson devices. My work includes offline updates, pre-deployment checks
     and a browser interface for operators.
+  scene: airport
+  alt: A passenger jet at a terminal with networked cameras
+  instructions: Drag the plane to move it. Drag the background to rotate. Arrow keys
+    move the plane, W and S change height. Escape resets.
+  stats:
+  - value: '36'
+    label: Devices in scope
+  - value: '6'
+    label: Airport gates
+  - value: '471'
+    label: UI tests
 - organization: Universität der Bundeswehr München
   period: May 2025 – Apr 2026
   role: Research Assistant · Autonomous Systems
   description: I cut preprocessing time for over 800,000 camera and LiDAR frames from
     86 hours to about one hour by refactoring and parallelizing the pipeline. I also
     fine-tuned BEVFusion and ran training jobs on an eight-node GPU cluster.
+  scene: lidar
+  alt: A research car scanning the roadside with roof-mounted LiDAR
+  instructions: Drag to orbit. Press Space to scan, drive or pause. Arrow keys adjust
+    the view. Escape resets.
+  stats:
+  - value: 800K+
+    label: Sensor frames
+  - value: ≈86×
+    label: Speedup
+  - value: '8'
+    label: Cluster nodes

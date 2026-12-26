@@ -1,15 +1,34 @@
-<section class="split" id="experience">
-  <h2>Experience</h2>
-  <div>
-    {% for job in site.data.experience %}
-      <div class="row">
-        <small>{{ job.period | escape }}</small>
-        <div>
-          <h3>{{ job.organization | escape }}</h3>
-          <strong>{{ job.role | escape }}</strong>
-          <p>{{ job.description | escape }}</p>
-        </div>
-      </div>
-    {% endfor %}
+<section id="experience">
+  <div class="flex">
+    <h2>Experience</h2>
+    <small>{{ site.data.experience.size }} roles</small>
   </div>
+  {% for job in site.data.experience %}
+    <article class="job">
+      {% if job.scene %}
+        <div class="art" data-scene="{{ job.scene }}">
+          <img src="/assets/images/{{ job.scene }}.jpg" alt="{{ job.alt | escape }}">
+          <div class="controls" hidden>
+            <canvas tabindex="0" role="group" aria-label="{{ job.instructions | escape }}"></canvas>
+            <button class="reset" title="Reset view" aria-label="Reset {{ job.scene }} scene">↺</button>
+            <div class="actions"></div>
+            <output class="sr"></output>
+          </div>
+        </div>
+      {% endif %}
+      <div class="job-copy">
+        <small>{{ job.period | escape }}</small>
+        <h3>{{ job.organization | escape }}</h3>
+        <strong>{{ job.role | escape }}</strong>
+        <p>{{ job.description | escape }}</p>
+        {% if job.stats %}
+          <dl>
+            {% for fact in job.stats %}
+              <div><dt>{{ fact.label | escape }}</dt><dd>{{ fact.value | escape }}</dd></div>
+            {% endfor %}
+          </dl>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
 </section>

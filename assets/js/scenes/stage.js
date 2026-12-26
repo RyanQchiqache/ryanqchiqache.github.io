@@ -102,12 +102,12 @@ export function mount(el, build) {
   });
   function draw(now) {
     frame = 0;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.min(api.manualMotion ? 0.18 : 0.05, (now - last) / 1000);
     last = now;
     const more = api.tick(dt, reduced.matches);
     if (api.render) api.render();
     else renderer.render(scene, camera);
-    if (more && !reduced.matches) wake();
+    if (more && (!reduced.matches || api.manualMotion)) wake();
   }
   function resize() {
     let w = el.clientWidth,

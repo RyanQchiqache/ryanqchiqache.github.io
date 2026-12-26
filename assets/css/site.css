@@ -532,3 +532,125 @@ footer .links {
   margin-top: auto;
   align-self: flex-start;
 }
+.job {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+}
+.job:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.job-copy:only-child {
+  grid-column: 1/-1;
+}
+.job h3 {
+  margin: 12px 0 7px;
+  font-size: clamp(28px, 2.7vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+}
+.job small,
+.job strong {
+  color: var(--blue);
+}
+.job strong {
+  font-weight: 500;
+  display: block;
+  margin-bottom: 16px;
+}
+.job dl {
+  display: flex;
+  justify-content: space-between;
+  margin: 24px 0 0;
+  gap: 10px;
+}
+.job dl div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.job dd {
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+.job dt {
+  font-size: clamp(12px, 1vw, 15px);
+  color: #4b505b;
+}
+.job .art {
+  margin: 0;
+  background: radial-gradient(at 25% 25%, #edf1ff, #bacafa);
+}
+.job .art img {
+  aspect-ratio: 1.65;
+}
+.actions {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  bottom: 10px;
+  width: 100%;
+  gap: 6px;
+  pointer-events: none;
+}
+.actions button {
+  pointer-events: auto;
+  padding: 0 14px;
+  min-height: 34px;
+  box-shadow: 0 2px 9px #0e214631;
+}
+.actions button:first-child {
+  background: #2348eb;
+  color: white;
+}
+.actions button:hover {
+  background: #111e4c;
+}
+.job .controls canvas {
+  touch-action: pan-y;
+}
+@media (max-width: 900px) {
+  .job {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .job h3 {
+    margin-top: 7px;
+  }
+  .job .art {
+    max-width: 660px;
+    width: 100%;
+    justify-self: center;
+  }
+  .job dl {
+    max-width: 500px;
+  }
+}
+@media (max-width: 500px) {
+  .actions button {
+    min-height: 30px;
+    padding: 0 10px;
+  }
+  .actions {
+    bottom: 6px;
+  }
+}
+.job .lift {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-lr;
+  direction: rtl;
+  height: 32%;
+  width: 22px;
+  accent-color: #2348eb;
+  cursor: ns-resize;
+}
