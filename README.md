@@ -60,6 +60,15 @@ input, visibility, reduced motion and reset. The scene returns its tick, reset a
 key handlers and can provide pointer handlers and a custom render pass.
 Return true from tick only when another frame is necessary.
 
+A scene can also return `demo(dt, t)`. The stage then plays it in a loop while the
+scene is visible and nobody is using it (`assets/js/autoplay.js`): hovering, holding a
+pointer down or using the keyboard pauses the demo, and it resumes from where it was
+shortly after. `t` is the demo's own clock and stops while paused. Announcements made
+from a demo are not read out. Scenes without a demo get the short entrance cue. The
+hero mountain uses the same rule: it turns continuously, eases to a stop on hover and
+speeds back up when the pointer leaves. Visitors who prefer reduced motion see no
+demos and a still mountain.
+
 A post can use the same viewers. Set `scenes: true` in its front matter and add the
 markup from `_includes/projects.html` (an `.art` element with `data-scene`). Optional
 `styles` and `scripts` lists load extra files for that page only, as in

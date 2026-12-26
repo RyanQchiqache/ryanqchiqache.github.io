@@ -96,6 +96,8 @@ function landscape(mask) {
     }
   });
 }
+// Tiles the demo lifts in turn, chosen to spread across the map.
+const TOUR = [14, 21, 9, 28, 16, 7, 26, 33, 3, 19, 11, 30];
 export default function aerial({ scene, camera, canvas, orbit, say }) {
   const tiles = [],
     ray = new T.Raycaster(),
@@ -144,6 +146,10 @@ export default function aerial({ scene, camera, canvas, orbit, say }) {
     say(pinned ? "Showing example mask for tile " + (i + 1) : "Aerial view");
   }
   return {
+    demo(dt, t) {
+      pinned = false;
+      selected = t % 2.4 < 1.6 ? TOUR[Math.floor(t / 2.4) % TOUR.length] : -1;
+    },
     down: () => {
       base = yaw;
     },

@@ -171,7 +171,21 @@ export default function recall({ scene, ui, canvas, orbit, say, wake }) {
       locked = true;
     }
   }
+  let demoKey = -1;
   return {
+    // Flip, rate, flip back: one review every seven seconds.
+    demo(dt, t) {
+      const round = Math.floor(t / 7),
+        s = t % 7;
+      const step = s < 1.4 ? 0 : s < 2.8 ? 1 : s < 5.8 ? 2 : 3;
+      if (round * 4 + step === demoKey) return;
+      demoKey = round * 4 + step;
+      // Open the card first: the visitor may have closed it mid-loop.
+      if (step === 1 || step === 2) {
+        if (!open) show(true);
+        if (step === 2) rate(options[round % 3][1]);
+      } else if (open) show(false);
+    },
     move(p, start) {
       if (!start && !open) show(true);
     },

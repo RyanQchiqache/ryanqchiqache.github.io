@@ -215,6 +215,12 @@ export default function street({
     time = 0;
   }
   return {
+    // Sweep the mask across the street and back while the traffic moves.
+    demo(dt, t) {
+      active = true;
+      pinned = false;
+      goal = 0.5 + 0.5 * Math.cos((t * Math.PI * 2) / 9);
+    },
     down() {
       base = pitch;
     },

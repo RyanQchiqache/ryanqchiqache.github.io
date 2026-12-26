@@ -302,6 +302,9 @@ export default function lidar({ scene, ui, orbit, say, wake, camera }) {
     baseP,
     fusion,
     paused,
+    roadBase = 0,
+    carZ = -0.6,
+    rest = 1.4,
     started = false;
   function showMode() {
     mode.textContent = modes[fusion];
@@ -319,6 +322,8 @@ export default function lidar({ scene, ui, orbit, say, wake, camera }) {
   function reset() {
     t = 0;
     distance = 0;
+    roadBase = 0;
+    carZ = -0.6;
     phase = "ready";
     yaw = 0.82;
     pitch = 0.47;
@@ -331,6 +336,8 @@ export default function lidar({ scene, ui, orbit, say, wake, camera }) {
     started = true;
     if (phase === "ready" || phase === "done") {
       phase = "scan";
+      // Keep the road where it is on a replay; the car glides back to its start.
+      roadBase += distance;
       t = distance = 0;
       paused = false;
       if (fusion === 0) {
@@ -344,6 +351,17 @@ export default function lidar({ scene, ui, orbit, say, wake, camera }) {
   reset();
   return {
     manualMotion: true,
+    // Replay the scan and drive whenever it finishes.
+    demo(dt) {
+      if (phase === "ready") toggle();
+      else if (phase === "done" && (rest -= dt) <= 0) {
+        toggle();
+        rest = 1.4;
+      } else if (paused) {
+        paused = false;
+        play.textContent = "Pause";
+      }
+    },
     reset() {
       started = true;
       reset();
@@ -393,7 +411,9 @@ export default function lidar({ scene, ui, orbit, say, wake, camera }) {
         }
       }
       const progress = clamp(distance / 5);
-      car.position.z = -0.6 + progress * 1.49;
+      const target = -0.6 + progress * 1.49;
+      carZ = reduced ? target : carZ + (target - carZ) * (1 - Math.exp(-4 * dt));
+      car.position.z = carZ;
       car.rotation.x = -0.012 * Math.sin(Math.PI * progress);
       for (const wheel of tires) wheel.rotation.x = distance / 0.38;
       const frame = phase === "ready" ? 1.87 : t;
@@ -408,7 +428,8 @@ export default function lidar({ scene, ui, orbit, say, wake, camera }) {
           band.material.opacity = band.userData.opacity * clamp((1 - frac) * 5);
       });
       segments.forEach((seg, i) => {
-        seg.position.z = ((i * 3.8 + 1.9 - distance + 45.6) % 22.8) - 11.4;
+        const road = (roadBase + distance) % 22.8;
+        seg.position.z = ((i * 3.8 + 1.9 - road + 45.6) % 22.8) - 11.4;
         const points = returns[i];
         points.visible = fusion !== 0;
         points.material.opacity =
@@ -420,7 +441,7 @@ export default function lidar({ scene, ui, orbit, say, wake, camera }) {
       orbit(yaw, pitch, 0.83);
       camera.zoom = 1.07;
       camera.updateProjectionMatrix();
-      return running && phase !== "done";
+      return (running && phase !== "done") || Math.abs(target - carZ) > 0.001;
     },
   };
 }

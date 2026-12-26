@@ -1,5 +1,6 @@
 import * as T from "../vendor/three.module.min.js";
 import { entranceMotion } from "../entrance-motion.js";
+import { autoplay } from "../autoplay.js";
 export { T };
 export const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
 export function texture(w, h, paint) {
@@ -91,8 +92,11 @@ export function mount(el, build) {
     if (!frame && visible && !document.hidden)
       frame = requestAnimationFrame(draw);
   };
-  entrance = entranceMotion(ui, wake);
-  const say = (msg) => (ui.querySelector("output").textContent = msg);
+  // A scene's own demo must not flood screen readers with announcements.
+  let demoing = false;
+  const say = (msg) => {
+    if (!demoing) ui.querySelector("output").textContent = msg;
+  };
   const api = build({
     ui,
     scene,
@@ -104,15 +108,32 @@ export function mount(el, build) {
     canvas,
     ground,
   });
+  // Scenes with a demo loop it while visible and idle; the others get the
+  // short entrance cue instead.
+  const auto = api.demo ? autoplay(ui, wake) : null;
+  if (!auto) entrance = entranceMotion(ui, wake);
+  let demoClock = 0;
   function draw(now) {
     frame = 0;
     const dt = Math.min(api.manualMotion ? 0.18 : 0.05, (now - last) / 1000);
     last = now;
-    const previewing = entrance.tick(now);
+    const playing = Boolean(auto?.playing);
+    if (playing) {
+      demoClock += dt;
+      demoing = true;
+      api.demo(dt, demoClock);
+      demoing = false;
+    }
+    const previewing = entrance ? entrance.tick(now) : false;
     const more = api.tick(dt, reduced.matches);
     if (api.render) api.render();
     else renderer.render(scene, camera);
-    if (previewing || (more && (!reduced.matches || api.manualMotion))) wake();
+    if (
+      playing ||
+      previewing ||
+      (more && (!reduced.matches || api.manualMotion))
+    )
+      wake();
   }
   function resize() {
     let w = el.clientWidth,

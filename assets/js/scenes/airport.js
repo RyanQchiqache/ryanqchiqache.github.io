@@ -325,8 +325,21 @@ export default function airport({
       clamp(z, -0.83, 1.01),
     );
   }
+  let rest = 1,
+    nextUpdate = 0.6;
   return {
     manualMotion: true,
+    // Taxi out and back with a short stop at each end, and rerun the update.
+    demo(dt) {
+      if (!auto && (rest -= dt) <= 0) {
+        toggle();
+        rest = 1.6;
+      }
+      if ((update < 0 || update >= 3) && (nextUpdate -= dt) <= 0) {
+        update = 0;
+        nextUpdate = 5;
+      }
+    },
     reset,
     down(p) {
       const ray = pointer(p, camera);
