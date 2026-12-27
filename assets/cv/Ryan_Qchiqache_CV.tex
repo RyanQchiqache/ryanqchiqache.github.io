@@ -1,0 +1,63 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,xcolor,tabularx,titlesec,geometry,enumitem,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\geometry{left=1.5cm,right=1.5cm,top=1.25cm,bottom=1.25cm}
+\pagestyle{empty}
+\definecolor{cvblue}{HTML}{2348EB}
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\parskip}{1pt}
+\titleformat{\section}{\large\raggedright\bfseries}{}{0em}{}[\color{cvblue}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\hypersetup{pdftitle={Ryan Qchiqache - CV},pdfauthor={Ryan Qchiqache},pdfsubject={Software Engineering, Computer Vision and Edge AI}}
+\newcommand{\cventry}[3]{\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X r}\textbf{#1}&{\small #2}\\\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textit{#3}}\end{tabularx}\par}
+\begin{document}
+{\fontsize{25}{29}\selectfont\bfseries Ryan Qchiqache}\par\vspace{3pt}
+\textbf{Software Engineering \enspace | \enspace Computer Vision \enspace | \enspace Edge AI}\par\vspace{3pt}
+{\small Munich, Germany \enspace | \enspace \href{mailto:ryanqchiqache19@gmail.com}{ryanqchiqache19@gmail.com}\par
+\href{https://ryanqchiqache.github.io}{ryanqchiqache.github.io} \enspace | \enspace \href{https://github.com/RyanQchiqache}{GitHub} \enspace | \enspace \href{https://www.linkedin.com/in/ryan-qchiqache-5a354b268/}{LinkedIn}}
+\section{Experience}
+\cventry{Working Student -- Computer Vision}{Apr 2026 -- Present}{AXULUS Reply, Munich}
+\begin{itemize}\small
+\item Build Ansible automation for \textbf{36 edge devices}, covering offline Linux updates, package dependency resolution and pre-deployment checks on NVIDIA Jetson systems.
+\item Develop Python and Bash tooling and a browser interface for deployment workflows, with persistent execution, device checks and deployment logging.
+\item Fine-tune detection models such as RTMDet and use ByteTrack to associate people across video frames; deploy Docker and Kubernetes workloads for GPU inference and RTSP processing.
+\item Diagnose Linux boot, OS compatibility, networking and hardware integration issues on edge devices.
+\end{itemize}
+\cventry{Research Assistant -- Autonomous Systems}{May 2025 -- Apr 2026}{Institute for Technical Autonomous Systems, Universit\"at der Bundeswehr M\"unchen}
+\begin{itemize}\small
+\item Refactored and parallelized Python pipelines for \textbf{800,000+ camera and LiDAR frames}, reducing preprocessing from \textbf{86 hours to about one hour} (approximately 86$\times$ faster).
+\item Developed camera--LiDAR data preparation and validation pipelines and fine-tuned BEVFusion for autonomous driving perception.
+\item Configured and ran deep learning workloads on an \textbf{eight-node GPU cluster} using Slurm for scheduling and resource allocation.
+\end{itemize}
+\section{Education}
+\cventry{MSc in Informatics}{2026 -- Expected 2028}{Technical University of Munich (TUM)}
+\vspace{2pt}
+\cventry{BSc in Informatics and Computational Linguistics}{Oct 2021 -- Dec 2025}{Ludwig Maximilian University of Munich (LMU)}
+{\small Thesis: Benchmarking semantic segmentation models for urban and off-road aerial imagery.}
+\section{Selected Projects}
+\textbf{GeoSegAudit} \hfill {\small \href{https://github.com/RyanQchiqache/geoseg-audit}{GitHub}}\par
+{\small Modular Python evaluation framework for aerial segmentation, with dataset adapters, label-mapping and leakage audits, reproducible experiment manifests and automated tests.}\par\vspace{4pt}
+\textbf{Mask2Former -- SkyScapes} \hfill {\small \href{https://huggingface.co/RyanQchiqache/mask2former-large-dlr-skyscapes}{Model weights}}\par
+{\small Fine-tuned a Swin-L model for 20-class semantic segmentation of high-resolution aerial images; published model weights and an inference example.}\par\vspace{4pt}
+\textbf{Recall} \hfill {\small \href{https://github.com/RyanQchiqache/Recall}{GitHub}}\par
+{\small Offline learning application built with React, TypeScript, Fastify and SQLite. Converts Markdown notes into flashcards with configurable spaced repetition, persistent storage and automated tests.}
+\section{Technical Skills}
+{\small
+\textbf{Languages:} Python, C++, Java, Bash, TypeScript, SQL\par
+\textbf{Computer vision \& ML:} PyTorch, OpenCV, NumPy, Pandas, segmentation, camera--LiDAR fusion\par
+\textbf{Systems \& deployment:} Linux, Docker, Kubernetes, Ansible, NVIDIA Jetson, Slurm, SSH, RTSP\par
+\textbf{Software development:} React, Node.js, Fastify, SQLite, Git, pytest, Vitest}
+\section{Languages}
+{\small English: C1 \enspace | \enspace German: C1 \enspace | \enspace French: Native \enspace | \enspace Arabic: Native}
+\end{document}

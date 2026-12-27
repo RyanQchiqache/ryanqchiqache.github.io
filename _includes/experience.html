@@ -31,6 +31,9 @@
               <h4>{{ item.title | escape }}</h4>
               <p>{{ item.description | escape }}</p>
               <div class="job-facts">
+                {% if item.pipeline %}
+                  <div class="pipeline-fact"><strong>{{ item.pipeline | escape }}</strong><span>Detection and tracking pipeline</span></div>
+                {% endif %}
                 {% for fact in item.stats %}
                   <dl><div><dt>{{ fact.label | escape }}</dt><dd>{{ fact.value | escape }}</dd></div></dl>
                 {% endfor %}

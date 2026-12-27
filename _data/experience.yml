@@ -31,9 +31,7 @@
     instructions: Simulated people tracking. Drag the van to hide someone. Drag the
       background to rotate. Left and right arrows move the van, up and down tilt the
       view, A and D rotate. Space starts or pauses the walk. Escape resets.
-    stats:
-    - value: '0.94'
-      label: Best detection accuracy
+    pipeline: RTMDet + ByteTrack
     devices:
     - Edge device
     - Camera

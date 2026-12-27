@@ -130,6 +130,44 @@ h1 + p {
   color: white;
   background: #1034bf;
 }
+.contact-links {
+  gap: 12px;
+}
+.btn-secondary {
+  color: var(--ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.btn-secondary:hover {
+  color: var(--blue);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.hero .profile-links,
+#about .profile-links {
+  margin-top: 18px;
+  gap: 24px;
+}
+.contact-links a:focus-visible,
+.profile-links a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.pipeline-fact {
+  display: grid;
+  gap: 5px;
+}
+.job .pipeline-fact strong {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.pipeline-fact span {
+  font-size: 14px;
+  color: var(--muted);
+}
 figure {
   position: relative;
   margin-right: -4%;
