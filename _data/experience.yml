@@ -8,12 +8,11 @@
     description: I build tools for deploying and maintaining computer vision systems
       on NVIDIA Jetson devices. My work includes offline updates, pre-deployment checks
       and a browser interface for operators.
-    scene: swarm-fleet
-    image: swarm-fleet.svg
-    alt: Four example sites around a control node, patched one wave after another
-    instructions: Fleet illustration. Drag to rotate, tap a site to select it. Enter
-      starts a patch, F makes site A fail a check, left and right arrows select a site,
-      A and D rotate. Escape resets.
+    scene: airport
+    image: airport.jpg
+    alt: An interactive passenger aircraft at a terminal with cameras and edge devices
+    instructions: Drag the plane to move it or the background to rotate. Arrow keys
+      move the plane, W and S change its height. Space starts taxiing. Escape resets.
     stats:
     - value: '36'
       label: Devices in scope
