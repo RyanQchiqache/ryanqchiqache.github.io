@@ -1,0 +1,9 @@
+<div class="art" data-scene="{{ include.scene }}">
+  <img src="/assets/images/{{ include.image }}" alt="{{ include.alt | escape }}">
+  <div class="controls" hidden>
+    <canvas tabindex="0" role="group" aria-label="{{ include.instructions | escape }}"></canvas>
+    <button class="reset" title="Reset view" aria-label="Reset {{ include.scene }} scene">↺</button>
+    <div class="actions"></div>
+    <output class="sr"></output>
+  </div>
+</div>

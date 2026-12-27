@@ -80,8 +80,12 @@ intervals illustrate scheduling and do not read personal study data. Three.js
 
 ## Experience scenes
 
-The two scenes in `_data/experience.yml` use the shared viewer and have static JPEG fallbacks.
+The scenes in `_data/experience.yml` use the shared viewer and have static image fallbacks.
+A position can list several `projects`, each with its own scene, text, figures and devices.
 Drag the aircraft to reposition it or drag the background to orbit. The vertical slider
 and W/S adjust altitude. The update sequence is illustrative and has no network connection.
 The research vehicle scans before driving. The animation plays once in view or on
 request with reduced motion. The example returns are sampled from synthetic geometry.
+The people-tracking street is simulated and runs no model. Its scores follow how much of
+each person the camera can see. Drag the van to hide someone and the track continues as
+a dashed prediction with the same ID.

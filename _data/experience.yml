@@ -1,20 +1,42 @@
 - organization: AXULUS Reply
   period: Apr 2026 – Present
   role: Working Student · Computer Vision
-  description: I build tools for deploying and maintaining computer vision systems
-    on NVIDIA Jetson devices. My work includes offline updates, pre-deployment checks
-    and a browser interface for operators.
-  scene: airport
-  alt: A passenger jet at a terminal with networked cameras
-  instructions: Drag the plane to move it. Drag the background to rotate. Arrow keys
-    move the plane, W and S change height. Escape resets.
-  stats:
-  - value: '36'
-    label: Devices in scope
-  - value: '6'
-    label: Airport gates
-  - value: '471'
-    label: UI tests
+  description: I work on computer vision for edge devices, from fine-tuning detection
+    models to deploying and maintaining the systems that run them.
+  projects:
+  - title: Edge deployment and maintenance
+    description: I build tools for deploying and maintaining computer vision systems
+      on NVIDIA Jetson devices. My work includes offline updates, pre-deployment checks
+      and a browser interface for operators.
+    scene: airport
+    image: airport.jpg
+    alt: A passenger jet at a terminal with networked cameras
+    instructions: Drag the plane to move it. Drag the background to rotate. Arrow keys
+      move the plane, W and S change height. Escape resets.
+    stats:
+    - value: '36'
+      label: Devices in scope
+    devices:
+    - NVIDIA Jetson Orin
+    - Cameras
+    - Sirens
+    - HMI monitor
+  - title: People detection and tracking
+    description: I fine-tuned detection models such as RTMDet and use ByteTrack to
+      follow people through a video. It links detections from frame to frame, so a
+      person can keep the same ID even when something hides them for a moment.
+    scene: tracking
+    image: tracking.svg
+    alt: A person walking down a street inside a detection box with a tracking ID
+    instructions: Simulated people tracking. Drag the van to hide someone. Drag the
+      background to rotate. Left and right arrows move the van, up and down tilt the
+      view, A and D rotate. Space starts or pauses the walk. Escape resets.
+    stats:
+    - value: '0.94'
+      label: Best detection accuracy
+    devices:
+    - Edge device
+    - Camera
 - organization: Universität der Bundeswehr München
   period: May 2025 – Apr 2026
   role: Research Assistant · Autonomous Systems

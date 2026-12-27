@@ -2,6 +2,7 @@
 const builders = {
   airport: () => import("./scenes/airport.js"),
   lidar: () => import("./scenes/lidar.js"),
+  tracking: () => import("./scenes/tracking.js"),
   aerial: () => import("./scenes/aerial.js"),
   street: () => import("./scenes/street.js"),
   recall: () => import("./scenes/recall.js"),

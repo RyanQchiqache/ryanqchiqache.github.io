@@ -452,7 +452,13 @@ footer .links {
   display: flex;
   gap: 4px;
 }
-.controls .hint {
+.controls .caption {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+}
+.controls :is(.hint, .caption) {
   font: 12px Arial;
   background: #ffffffed;
   border-radius: 20px;
@@ -552,6 +558,61 @@ footer .links {
   letter-spacing: -0.05em;
   line-height: 1.08;
 }
+/* One position with several projects: shared heading, projects side by side. */
+.job.has-projects {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+.has-projects > .job-copy p {
+  max-width: 640px;
+}
+.job-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+.job-project {
+  display: flex;
+  flex-direction: column;
+}
+.job .job-project .art {
+  margin-bottom: 20px;
+}
+.job h4 {
+  margin: 6px 0 10px;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+.job-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+.job .job-facts dl {
+  margin: 0;
+}
+.job-facts ul {
+  display: flex;
+  flex: 1 1 220px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.job-facts li {
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 14px;
+}
 .job small,
 .job strong {
   color: var(--blue);
@@ -622,6 +683,13 @@ footer .links {
   .job h3 {
     margin-top: 7px;
   }
+  .job-projects {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .job-project {
+    max-width: 660px;
+  }
   .job .art {
     max-width: 660px;
     width: 100%;
@@ -638,6 +706,12 @@ footer .links {
   }
   .actions {
     bottom: 6px;
+  }
+  .controls .caption {
+    top: 6px;
+    left: 6px;
+    padding: 2px 8px;
+    font-size: 10px;
   }
 }
 .job .lift {
@@ -742,7 +816,7 @@ footer .links {
     [aria-pressed="true"],
     .actions button:first-child
   ),
-[data-theme="dark"] .controls .hint {
+[data-theme="dark"] .controls :is(.hint, .caption) {
   color: #edf2ff;
   background: #161d30f5;
   box-shadow: 0 0 0 1px #ffffff38;

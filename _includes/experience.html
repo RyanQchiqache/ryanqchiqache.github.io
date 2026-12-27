@@ -4,17 +4,10 @@
     <small>{{ site.data.experience.size }} roles</small>
   </div>
   {% for job in site.data.experience %}
-    <article class="job">
+    <article class="job{% if job.projects %} has-projects{% endif %}">
       {% if job.scene %}
-        <div class="art" data-scene="{{ job.scene }}">
-          <img src="/assets/images/{{ job.scene }}.jpg" alt="{{ job.alt | escape }}">
-          <div class="controls" hidden>
-            <canvas tabindex="0" role="group" aria-label="{{ job.instructions | escape }}"></canvas>
-            <button class="reset" title="Reset view" aria-label="Reset {{ job.scene }} scene">↺</button>
-            <div class="actions"></div>
-            <output class="sr"></output>
-          </div>
-        </div>
+        {% assign picture = job.scene | append: ".jpg" %}
+        {% include scene.html scene=job.scene image=picture alt=job.alt instructions=job.instructions %}
       {% endif %}
       <div class="job-copy">
         <small>{{ job.period | escape }}</small>
@@ -29,6 +22,28 @@
           </dl>
         {% endif %}
       </div>
+      {% if job.projects %}
+        <div class="job-projects">
+          {% for item in job.projects %}
+            <div class="job-project">
+              {% include scene.html scene=item.scene image=item.image alt=item.alt instructions=item.instructions %}
+              <small>Project {{ forloop.index }} of {{ forloop.length }}</small>
+              <h4>{{ item.title | escape }}</h4>
+              <p>{{ item.description | escape }}</p>
+              <div class="job-facts">
+                {% for fact in item.stats %}
+                  <dl><div><dt>{{ fact.label | escape }}</dt><dd>{{ fact.value | escape }}</dd></div></dl>
+                {% endfor %}
+                {% if item.devices %}
+                  <ul aria-label="Devices">
+                    {% for device in item.devices %}<li>{{ device | escape }}</li>{% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
     </article>
   {% endfor %}
 </section>
