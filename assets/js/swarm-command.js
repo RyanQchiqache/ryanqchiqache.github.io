@@ -18,7 +18,7 @@ const STEPS = {
   },
   prestage: {
     label: "Pre-stage",
-    play: { edge: "playbooks/prestage_edge.yml", monitor: "playbooks/prestage_monitor.yml" },
+    play: { edge: "playbooks/prestage_edge.yml", device: "playbooks/prestage_device.yml" },
     note: "Copies the bundle and app images the day before, then checks their checksums on the device.",
   },
   site: {

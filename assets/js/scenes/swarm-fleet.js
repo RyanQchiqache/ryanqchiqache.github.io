@@ -1,16 +1,14 @@
-// A fleet of six sites around a control node, patched in three waves.
+// An example fleet of four sites around a control node, patched in three waves.
 // One site goes first. A failed check holds every later wave.
 import { T, box, mesh, group, clamp } from "./stage.js";
 import { STATUS, tag, actions, picker, ease } from "./swarm-kit.js";
 
-const WAVES = [[0], [1, 2], [3, 4, 5]];
-const NAMES = "ABCDEF";
+const WAVES = [[0], [1], [2, 3]];
+const NAMES = "ABCD";
 // Each device starts and ends at a fraction of the site's chain.
 const CHAIN = [
   ["edge", 0, 0.5],
-  ["monitor", 0.5, 0.72],
-  ["camera", 0.72, 0.86],
-  ["siren", 0.86, 1],
+  ["device", 0.5, 1],
 ];
 const SPEED = 1 / 2.8;
 
@@ -40,8 +38,8 @@ export default function fleet({ scene, camera, canvas, orbit, say, wake, ui }) {
   const packetShape = new T.SphereGeometry(0.075, 12, 10);
   const sites = [];
   const R = 3.3;
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+  for (let i = 0; i < NAMES.length; i++) {
+    const a = ((i + 0.5) / NAMES.length) * Math.PI * 2;
     const x = Math.sin(a) * R,
       z = Math.cos(a) * R;
     const g = group(scene, x, 0, z);
@@ -58,29 +56,20 @@ export default function fleet({ scene, camera, canvas, orbit, say, wake, ui }) {
     );
     ring.rotation.x = Math.PI / 2;
     ring.castShadow = false;
-    const lights = { edge: [], monitor: [], camera: [], siren: [] };
+    const lights = { edge: [], device: [] };
     const lamp = () => new T.MeshBasicMaterial({ color: STATUS.pending.color });
     // Edge node with a status light.
     box(body, "#23283d", 0, 0.25, 0.2, 0.62, 0.3, 0.44);
     lights.edge.push(mesh(body, led, lamp(), 0.2, 0.3, 0.43));
-    // Monitor on a stem; the screen shows the status.
-    box(body, "#3b3f4f", -0.45, 0.3, -0.25, 0.05, 0.36, 0.05);
-    box(body, "#2a2d3a", -0.45, 0.62, -0.25, 0.6, 0.38, 0.04);
-    lights.monitor.push(
-      mesh(body, new T.PlaneGeometry(0.52, 0.3), lamp(), -0.45, 0.62, -0.228),
-    );
-    // Two cameras on poles.
-    for (const zz of [-0.4, 0.5]) {
-      box(body, "#8a90a2", 0.6, 0.45, zz, 0.05, 0.8, 0.05);
-      box(body, "#e9ebf0", 0.6, 0.86, zz, 0.14, 0.12, 0.26);
-      lights.camera.push(mesh(body, led, lamp(), 0.6, 0.86, zz + 0.15));
+    // Three small connected devices, kept generic on purpose.
+    for (const [dx, dz] of [
+      [-0.55, 0.3],
+      [-0.2, -0.5],
+      [0.55, -0.35],
+    ]) {
+      box(body, "#e9ebf0", dx, 0.19, dz, 0.28, 0.2, 0.28);
+      lights.device.push(mesh(body, led, lamp(), dx, 0.32, dz));
     }
-    // Two sirens.
-    for (const [sx, sz] of [
-      [-0.55, 0.45],
-      [0.05, -0.6],
-    ])
-      lights.siren.push(mesh(body, cone, lamp(), sx, 0.2, sz));
     // Link from the control node.
     const len = R - 1.55;
     const link = box(
@@ -148,7 +137,7 @@ export default function fleet({ scene, camera, canvas, orbit, say, wake, ui }) {
     btn.fault.setAttribute("aria-pressed", on);
     say(
       on
-        ? "Site A will fail its alarm test after the patch."
+        ? "Site A will fail its function test after the patch."
         : "All checks will pass.",
     );
     if (phase !== "idle") clear();
@@ -205,10 +194,10 @@ export default function fleet({ scene, camera, canvas, orbit, say, wake, ui }) {
     if (busy) return;
     if (WAVES[wave].some((i) => sites[i].status === "failed")) {
       phase = "held";
-      say("Site A failed its alarm test. Waves 2 and 3 are held.");
+      say("Site A failed its function test. Waves 2 and 3 are held.");
     } else if (wave === WAVES.length - 1) {
       phase = "done";
-      say("All six sites are patched and checked.");
+      say("All sites are patched and checked.");
     } else {
       phase = "pause";
       pause = 0.8;
@@ -299,7 +288,7 @@ export default function fleet({ scene, camera, canvas, orbit, say, wake, ui }) {
       else if (k === "f" || k === "F") setFault(!fault);
       else if (k === "a" || k === "d") yaw += k === "a" ? -0.2 : 0.2;
       else if (k === "ArrowLeft" || k === "ArrowRight") {
-        focus = (focus + (k === "ArrowLeft" ? 5 : 1)) % 6;
+        focus = (focus + (k === "ArrowLeft" ? sites.length - 1 : 1)) % sites.length;
         selected = -1;
         select(focus);
       } else return false;

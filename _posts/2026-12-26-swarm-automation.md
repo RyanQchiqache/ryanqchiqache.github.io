@@ -1,6 +1,6 @@
 ---
 title: "swarm-automation: patching a fleet of edge AI devices from a browser"
-description: "How I turned a multi-day, terminal-only patching routine for air-gapped NVIDIA Jetson sites into a calm browser cockpit that non-specialists can run safely, with three interactive 3D figures."
+description: "How I turned a multi-day, terminal-only patching routine for NVIDIA Jetson edge devices into a calm browser cockpit that non-specialists can run safely, with three interactive 3D figures."
 scenes: true
 styles:
   - /assets/css/swarm.css
@@ -8,31 +8,31 @@ scripts:
   - /assets/js/swarm-command.js
 ---
 
-<p class="lede">A computer vision model is only as good as the device it runs on. If that device misses its security patches, sooner or later someone switches the model off. This post is about the unglamorous half of edge AI: keeping a fleet of air-gapped devices up to date, safely, without depending on the one person who knows the commands.</p>
+<p class="lede">A computer vision model is only as good as the device it runs on. If that device misses its security patches, sooner or later someone switches the model off. This post is about the unglamorous half of edge AI: keeping a fleet of edge devices up to date, safely, without depending on the one person who knows the commands.</p>
 
 ## The problem
 
-The fleet is a set of sites on a network with no internet access. Each site has an NVIDIA Jetson edge node running the detection containers, a monitor PC for the operators, two cameras and two sirens. Every quarter, all of them need operating-system patches and a new app release.
+The fleet is spread over several sites. Each site has an NVIDIA Jetson edge node running the detection containers and a few devices connected to it. All of them need regular operating-system patches and app releases, and the updates are delivered offline.
 
-When I started, a patch round was a manual routine in a terminal. Someone built package bundles on a laptop, copied them over and ran a long list of commands per device. The results varied from site to site, and many steps were never written down. Only a few people could do it, and a mistake meant downtime for a security system.
+When I started, a patch round was a manual routine in a terminal. Someone built package bundles on a laptop, copied them over and ran a long list of commands per device. The results varied from site to site, and many steps were never written down. Only a few people could do it, and a mistake meant downtime for a system people rely on.
 
 I first rebuilt the routine as an Ansible pipeline. Packages are worked out offline in two passes, staged the day before and verified on the device before anything changes. Then I built **swarm-automation**, a browser cockpit on top of that pipeline. A colleague who has never used Ansible can now patch the fleet by choosing a site, a device and a step.
 
 <div class="facts">
-<div><b>36</b><span>devices on 6 sites: edge node, monitor, 2 cameras and 2 sirens each</span></div>
 <div><b>471</b><span>automated tests in the cockpit</span></div>
+<div><b>23</b><span>design decisions written down</span></div>
 <div><b>0</b><span>packages installed by the tool itself</span></div>
 </div>
 
 ## Patching in waves
 
-The fleet never gets patched all at once. One site goes first, then two, then the rest. Each device follows a chain: the edge node first, then the monitor, cameras and sirens. A wave opens only when every site in the last one has passed its checks, including the ones a person ticks by hand at the site, such as an alarm test.
+The fleet never gets patched all at once. One site goes first, then the next wave, then the rest. Each site follows a chain: the edge node first, then the devices connected to it. A wave opens only when every site in the last one has passed its checks, including the ones a person ticks by hand at the site, such as a function test.
 
-The figure below plays both cases in turn: a clean round, then one where site A fails its alarm test. Hover over it to take over, start a patch yourself or switch the failing check on.
+The figure below plays both cases in turn: a clean round, then one where site A fails its function test. Hover over it to take over, start a patch yourself or switch the failing check on.
 
 <figure class="swarm">
 <div class="art" data-scene="swarm-fleet">
-<img src="/assets/images/swarm-fleet.svg" alt="Six sites around a control node. Site A is patched first, then B and C, then D, E and F.">
+<img src="/assets/images/swarm-fleet.svg" alt="Four example sites around a control node. Site A is patched first, then B, then C and D.">
 <div class="controls" hidden>
 <canvas tabindex="0" role="group" aria-label="Fleet illustration. Enter starts a patch, F makes site A fail a check, left and right arrows select a site, A and D rotate."></canvas>
 <div class="hint">Hover to take over · Tap a site</div>
@@ -41,7 +41,7 @@ The figure below plays both cases in turn: a clean round, then one where site A 
 </div>
 </div>
 <div class="swarm-board" data-board aria-live="polite"></div>
-<figcaption>Each site's ring and lights show its state: <b>○ waiting</b>, <b>◐ running</b>, <b>✓ done</b> or <b>✕ check failed</b>. The board under the figure gives the same information in words. Site names are illustrative.</figcaption>
+<figcaption>Each site's ring and lights show its state: <b>○ waiting</b>, <b>◐ running</b>, <b>✓ done</b> or <b>✕ check failed</b>. The board under the figure gives the same information in words. The sites and their number are made up.</figcaption>
 </figure>
 
 The failing run is the important one. Without waves, a bad patch reaches the whole fleet before anyone notices. With waves, it stops at one site.
@@ -52,8 +52,8 @@ The cockpit is built around one sentence an operator can say out loud: *"Site B,
 
 <div class="cmd-builder" data-cmd>
 <div class="pick">
-<label>Site <select name="site"><option value="a">Site A</option><option value="b" selected>Site B</option><option value="c">Site C</option><option value="d">Site D</option><option value="e">Site E</option><option value="f">Site F</option></select></label>
-<label>Device <select name="device"><option value="edge">Edge node</option><option value="monitor">Monitor</option></select></label>
+<label>Site <select name="site"><option value="a">Site A</option><option value="b" selected>Site B</option><option value="c">Site C</option><option value="d">Site D</option></select></label>
+<label>Device <select name="device"><option value="edge">Edge node</option><option value="device">Connected device</option></select></label>
 <label>Step <select name="step"></select></label>
 </div>
 <pre class="cmd"><code></code></pre>
@@ -91,13 +91,13 @@ I like this figure because the safe path and the unsafe path look the same until
 
 - **It installs nothing.** The control machines belong to the operators. A `doctor` command lists what is missing and prints the exact command to install it, and a person decides.
 - **Only the Python standard library.** The web server, the state store and the wiki client have no third-party dependencies, so the tool runs the same on an old Ubuntu VM and a new Mac.
-- **Plain words.** The interface says "See the device's state" rather than the playbook name. Operators record checks such as "the alarm test works" with a note and a photo.
+- **Plain words.** The interface says "See the device's state" rather than the playbook name. Operators record checks such as "the function test passed" with a note and a photo.
 - **Evidence by default.** Each run produces a before-and-after snapshot of the device, a dated list of upgraded packages and a patch report. A wiki page per site is generated from them, instead of being assembled by hand from screenshots. That also gives the audit trail an ISO 27001 review asks for.
 - **Every decision written down.** 23 short architecture decision records explain why things are the way they are, from "runs in tmux" to "edited commands are checked against an allow-list".
 
 ## Tests as a safety net
 
-Tooling that can take down a security system needs more tests than tooling that can't. Every release added tests along with its features. The chart shows the count recorded at each release.
+Tooling that can take down a live system needs more tests than tooling that can't. Every release added tests along with its features. The chart shows the count recorded at each release.
 
 <figure class="swarm">
 <div class="art" data-scene="swarm-tests">
@@ -139,4 +139,4 @@ The biggest single jump, version 0.13, came from an independent review I asked f
 - **Safety is a user-interface problem.** A typed `yes` and a barrier before downtime protect more than a long checklist that nobody reads halfway through a long patch day.
 - **Constraints help.** "Install nothing" and "standard library only" ruled out half my first ideas, and what was left was simpler to run on someone else's machine.
 
-The figures on this page are illustrations. The site names, hosts and commands are simplified, and the real fleet is not shown. The test and design-record counts are real.
+The figures on this page are illustrations. The sites, hosts and commands are simplified, and the real fleet is not shown. The test and design-record counts are real.
