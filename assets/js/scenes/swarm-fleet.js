@@ -16,6 +16,19 @@ export default function fleet({ scene, camera, canvas, orbit, say, wake, ui }) {
   canvas.style.cursor = "grab";
   const pick = picker(camera);
   const board = ui.closest("figure")?.querySelector("[data-board]");
+  // The fleet needs about 7.5 units of height, as in the article's 4:3 frame. In a
+  // wider homepage card, zoom out instead, with room for the buttons at the bottom.
+  const card = !!ui.querySelector(".actions");
+  function frame() {
+    const bar = card ? 48 / Math.max(canvas.clientHeight, 160) : 0,
+      zoom = Math.min(1, ((camera.top - camera.bottom) * (1 - bar)) / 7.5);
+    if (camera.zoom !== zoom || (card && camera.view?.offsetY !== bar / 2)) {
+      camera.zoom = zoom;
+      // Shift the picture up by half the button bar so the sites clear the buttons.
+      if (card) camera.setViewOffset(1, 1, 0, bar / 2, 1, 1);
+      camera.updateProjectionMatrix();
+    }
+  }
 
   // Control node in the middle.
   const hub = group(scene);
@@ -307,6 +320,7 @@ export default function fleet({ scene, camera, canvas, orbit, say, wake, ui }) {
           advance(10);
       else advance(dt);
       orbit(yaw, 0.74, 0.35);
+      frame();
       let moving = /running|pause/.test(phase);
       hubLed.material.color.set(
         phase === "running" && Math.sin(performance.now() / 120) > 0

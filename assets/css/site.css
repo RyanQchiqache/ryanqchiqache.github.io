@@ -538,8 +538,8 @@ footer .links {
 }
 .job {
   display: grid;
-  grid-template-columns: 1.04fr 1fr;
-  align-items: center;
+  grid-template-columns: 1fr 1.04fr;
+  align-items: start;
   gap: 4%;
   padding: 36px 0;
   border-bottom: 1px solid var(--line);
@@ -550,6 +550,10 @@ footer .links {
 }
 .job-copy:only-child {
   grid-column: 1/-1;
+}
+/* Title and description first, top left, so every role starts at the same place. */
+.job > .job-copy {
+  order: -1;
 }
 .job h3 {
   margin: 12px 0 7px;

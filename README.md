@@ -82,8 +82,9 @@ intervals illustrate scheduling and do not read personal study data. Three.js
 
 The scenes in `_data/experience.yml` use the shared viewer and have static image fallbacks.
 A position can list several `projects`, each with its own scene, text, figures and devices.
-Drag the aircraft to reposition it or drag the background to orbit. The vertical slider
-and W/S adjust altitude. The update sequence is illustrative and has no network connection.
+The edge-deployment project reuses the fleet figure from the swarm-automation post: four
+example sites patched in waves, where a failed check holds the later waves. It is
+illustrative and has no network connection.
 The research vehicle scans before driving. The animation plays once in view or on
 request with reduced motion. The example returns are sampled from synthetic geometry.
 The people-tracking street is simulated and runs no model. Its scores follow how much of

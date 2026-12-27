@@ -78,9 +78,13 @@ export function decal(parent, paint, w, h, x, y, z) {
 
 // A row of buttons in the top-left corner of the figure.
 export function actions(ui, defs, wake) {
-  const bar = document.createElement("div");
-  bar.className = "swarm-actions";
-  ui.append(bar);
+  // On the homepage the card already has a button bar; the blog figures make their own.
+  let bar = ui.querySelector(".actions");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.className = "swarm-actions";
+    ui.append(bar);
+  }
   const out = {};
   for (const [id, label, onclick] of defs) {
     const b = document.createElement("button");
